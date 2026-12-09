@@ -18,6 +18,7 @@ _READ_ONLY = {
     ("issue", "view"), ("issue", "list"),
     ("pr", "view"), ("pr", "list"), ("pr", "diff"), ("pr", "checks"),
     ("repo", "view"), ("run", "view"), ("run", "list"),
+    ("release", "view"), ("release", "list"),
     ("search", "issues"), ("search", "prs"), ("label", "list"),
     ("auth", "status"),
 }

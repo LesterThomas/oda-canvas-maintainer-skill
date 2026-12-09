@@ -16,6 +16,7 @@ Its review knowledge lives in [`skills/oda-canvas-maintainer/guidance/`](skills/
 | "Review https://github.com/tmforum-oda/oda-canvas/pull/613" | A Maintainer Brief: alignment and quality assessment, verdict, draft summary and inline comments, follow-up issues, and the `gh` command to post it |
 | "Help me reply to issue #583" | A triage brief: classification, duplicates, labels and a draft reply |
 | "Sweep the backlog" | Batches of about 10 stale issues, each classified with a drafted close, refresh or needs-info comment |
+| "Let's make release 1.2.7 of the Canvas" | The release branch, drafted release notes and PR text, checks at each stage, and the commands to run |
 | "What have you learned about how I review?" | A summary of learned rules, plus lessons found by comparing drafts with what was actually posted |
 
 A PR is judged on two criteria only: **alignment with the objectives of the ODA** (including the AI-Native Canvas and the ADRs in `oda-ca-docs/Decision-Log`), and **good-enough quality**.

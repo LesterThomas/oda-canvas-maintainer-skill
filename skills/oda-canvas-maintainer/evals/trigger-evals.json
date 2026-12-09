@@ -40,6 +40,10 @@
     "should_trigger": true
   },
   {
+    "query": "time for canvas 1.2.7 - can you get the release branch and release notes ready? last one was canvas-oda-1.2.6",
+    "should_trigger": true
+  },
+  {
     "query": "write a BDD feature for UC004 published events in the oda-canvas feature-definition-and-test-kit, with step definitions",
     "should_trigger": false
   },

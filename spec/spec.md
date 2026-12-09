@@ -118,7 +118,7 @@ The maintainer can configure which repositories are in scope (see §8.2), becaus
 
 ## 4. Capabilities (modes)
 
-The skill works in one of six modes, selected from the user's request. Modes 4.1–4.5 end with a **Maintainer Brief** (§6). In every mode, feedback from the maintainer feeds the learning loop (§7.3).
+The skill works in one of seven modes, selected from the user's request. Modes 4.1–4.5 end with a **Maintainer Brief** (§6). In every mode, feedback from the maintainer feeds the learning loop (§7.3).
 
 ### 4.1 Queue: "what needs my attention?"
 
@@ -212,7 +212,18 @@ The maintainer can ask about and manage the guidance directly:
 - "Tidy up the guidance." — the consolidation pass (§7.3).
 - "Commit the guidance changes." — local commit only; the skill asks before any push.
 
-Unlike the other modes, this mode ends with a short summary of what changed, not a Maintainer Brief.
+Unlike modes 4.1–4.5, this mode ends with a short summary of what changed, not a Maintainer Brief.
+
+### 4.7 Release
+
+Prepares a general release of the `canvas-oda` chart (added 2026-12-09, after 1.2.6). The process is in `guidance/releases.md`:
+
+- create the release branch locally, with the chart version and README changes;
+- draft release notes from every PR merged since the last general release (`scripts/release_prs.py`), for the maintainer to review;
+- draft the PR, then check its test results;
+- after the merge, check the published release, and give the command that adds the notes.
+
+The skill commits only to the local release branch. The maintainer runs every push and every change on GitHub (§5.1).
 
 ## 5. Design principles
 
@@ -232,7 +243,8 @@ Implementation rules:
   - `gh search issues|prs`;
   - `gh api` with GET only;
   - `gh repo view`;
-  - `gh run view` and `gh run list`.
+  - `gh run view` and `gh run list`;
+  - `gh release view` and `gh release list`.
 - They forbid mutating subcommands: `comment`, `review`, `merge`, `close`, `edit`, `label`, `ready`, and `gh api -X POST/PATCH/PUT/DELETE`.
 - The skill explains *why* it doesn't act. Maintainer actions carry the maintainer's name, affect real contributors, and are community-facing. Accountability has to stay with a human.
 - Bundled scripts are read-only by construction. They never call a mutating endpoint.
@@ -502,6 +514,7 @@ skills/oda-canvas-maintainer/
 │   ├── comment-templates.md
 │   ├── labels-and-metadata.md
 │   ├── queue-priorities.md
+│   ├── releases.md
 │   ├── sensitive-situations.md
 │   └── repos/
 │       ├── oda-canvas.md
@@ -515,6 +528,7 @@ skills/oda-canvas-maintainer/
 │   ├── gather_item.py           # issue/PR -> one JSON bundle (meta, comments, reviews, files, checks, linked items, author history)
 │   ├── queue.py                 # cross-repo open items -> ranked JSON/Markdown table
 │   ├── find_related.py          # duplicate/related search across in-scope repos
+│   ├── release_prs.py           # PRs contained in a release, and a completeness check for its notes
 │   └── canvas_pr_checks.py      # deterministic oda-canvas checks on a PR's diff (suffixes, chart bump, namespaces, CRD touch, generated-file edits)
 ├── assets/
 │   └── config.example.yaml      # repos in scope, stale thresholds, maintainer login, label map

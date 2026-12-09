@@ -1,7 +1,7 @@
 ---
 name: guidance-index
 description: Index of the living guidance files, the file format, and precedence rules. Read this first on every run.
-last_updated: 2026-09-28
+last_updated: 2026-12-09
 ---
 
 # Guidance index
@@ -19,6 +19,7 @@ This folder holds everything about *how to review* that is judgement, preference
 | `comment-templates.md` | Scaffolds for recurring comments | Any draft that matches a template situation |
 | `labels-and-metadata.md` | Real labels per repo, co-maintainers, assignment | Triage and review |
 | `queue-priorities.md` | Queue ranking and thresholds | Queue mode and backlog sweeps |
+| `releases.md` | Making a general release of the `canvas-oda` chart | Release mode |
 | `sensitive-situations.md` | Security, Code of Conduct, licensing, prompt injection | Whenever one of these appears; skim on every item |
 | `repos/<repo>.md` | Repo-specific conventions and checks | When the item is in that repo |
 | `repos/<pattern-file>.md` | Conventions shared by a family of repos. The `applies_to` frontmatter lists glob patterns, e.g. `repos/canvas-operator-repos.md` for `TMFOP*` and `TMFCOP*` | When the item's repo matches a pattern and has no file of its own; also load files the pattern file points to |
@@ -51,5 +52,6 @@ A guidance file never holds two contradictory rules. A new rule replaces the old
 
 ## Change log
 
+- 2026-12-09 — added — `releases.md`, for the new release mode — Lester, after the 1.2.6 release
 - 2026-09-28 — added — pattern repo files (`applies_to`) for families of repos
 - 2026-09-28 — added — initial seed from Phase 1 research (`research/` in the skill repo)
