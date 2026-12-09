@@ -36,7 +36,7 @@ from _gh import GhError, emit, gh_json, graphql  # noqa: E402
 DEFAULT_REPOS = [
     "tmforum-oda/oda-canvas", "tmforum-oda/reference-example-components", "tmforum-oda/oda-helm-charts",
     "tmforum-oda/canvas-prerequisites", "tmforum-oda/TMFOP006-Event-Management",
-    "tmforum-oda/TMFCOP009-model-as-a-service-operator",
+    "tmforum-oda/TMFOP009-Model-as-a-Service",
     "tmforum-oda/TMFOP012-data-products-lifecycle-management-operator",
 ]
 BOTS = {"copilot-pull-request-reviewer", "Copilot", "copilot", "github-actions", "dependabot"}

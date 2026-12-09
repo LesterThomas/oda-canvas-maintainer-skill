@@ -1,7 +1,7 @@
 ---
 name: labels-and-metadata
 description: Real labels per repo, co-maintainers, and how to suggest labels, assignees and milestones.
-last_updated: 2026-11-17
+last_updated: 2026-12-09
 ---
 
 # Labels and metadata
@@ -27,7 +27,7 @@ The issue templates apply `bug`, `docs`, `chore` and `style`, **none of which ex
 
 ## Satellite repos
 
-This covers `reference-example-components`, `oda-helm-charts`, `canvas-prerequisites` and the operator repos (`TMFOP006`, `TMFCOP009`, `TMFOP012`). They use GitHub's default labels: `bug`, `documentation`, `duplicate`, `enhancement`, `good first issue`, `help wanted`, `invalid`, `question`, `wontfix`. So use `bug` rather than `bug-fix`, and `enhancement` rather than `feature`. `reference-example-components` also has `feature` and `Required for Launch`.
+This covers `reference-example-components`, `oda-helm-charts`, `canvas-prerequisites` and the operator repos (`TMFOP006`, `TMFOP009`, `TMFOP012`). They use GitHub's default labels: `bug`, `documentation`, `duplicate`, `enhancement`, `good first issue`, `help wanted`, `invalid`, `question`, `wontfix`. So use `bug` rather than `bug-fix`, and `enhancement` rather than `feature`. `reference-example-components` also has `feature` and `Required for Launch`.
 
 ## Milestones and projects
 
@@ -43,6 +43,7 @@ Milestones aren't used; the only ones are 2023 relics. Don't suggest them.
 
 ## Change log
 
+- 2026-12-09 — changed — TMFCOP009 → TMFOP009 (repo renamed) — Lester, in conversation
 - 2026-11-17 — changed — `oda-canvas` PRs need approval from a maintainer other than the author; own PRs → request a co-maintainer review (replaces "maintainers routinely self-merge") — Lester, #667
 
 - 2026-09-28 — added — seed from `research/governance.md`

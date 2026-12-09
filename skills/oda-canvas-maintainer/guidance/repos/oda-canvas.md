@@ -1,7 +1,7 @@
 ---
 name: repo-oda-canvas
 description: Conventions and checks specific to tmforum-oda/oda-canvas, the main ODA Canvas Reference Implementation repo.
-last_updated: 2026-09-28
+last_updated: 2026-12-09
 ---
 
 # tmforum-oda/oda-canvas
@@ -77,7 +77,9 @@ This is the most common source of blocking findings.
 
 ## Split-out operators
 
-Work specific to an operator that now has its own repo (ADR-0022), for example events → `TMFOP006-Event-Management`, belongs in that repo, including its BDD features. Old `oda-canvas` issues about it are closed with a pointer, not re-scoped here. (learned 2026-09-28 from oda-canvas backlog sweep #105–#220)
+Work specific to an operator that has its own repo (ADR-0022), for example events → `TMFOP006-Event-Management`, belongs in that repo: its code, chart, unit tests, design notes and examples. Old `oda-canvas` issues about it are closed with a pointer, not re-scoped here. (learned 2026-09-28 from oda-canvas backlog sweep #105–#220)
+
+**Use cases and implementation-agnostic BDD features stay in `oda-canvas`** (`usecase-library/`, `feature-definition-and-test-kit/`) as the Canvas conformance suite, and each operator repo's CI runs its slice of that suite. Only a feature that tests a single implementation, such as the Kong and APISIX plugin features, can move to its operator repo. *Why:* a feature like UC003 must pass for every implementation of the capability (Istio, Kong, APISIX), so it describes the Canvas, not one operator. (changed 2026-12-09 in conversation, ADR-0022 split plan D8)
 
 ## Scope etiquette
 
@@ -87,6 +89,7 @@ Work specific to an operator that now has its own repo (ADR-0022), for example e
 
 ## Change log
 
+- 2026-12-09 — changed — use cases and implementation-agnostic BDD features stay in `oda-canvas` as the conformance suite; only single-implementation features move with a split-out operator (replaces "including its BDD features") — Lester, in conversation
 - 2026-09-29 — added — versioning and suffix rules apply to PRs into `main` only — Lester's review of the #601 eval runs
 - 2026-09-28 — added — split-out operators own their work and BDD features; close old oda-canvas issues with a pointer — Lester, sweep batch 1
 - 2026-09-28 — added — `apiType` means a semantic-layer protocol, not a transport; removed `sse` from the examples — Lester's #612 comment, approved in conversation
