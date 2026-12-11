@@ -1,7 +1,7 @@
 ---
 name: pr-review
 description: Generic pull request review workflow and checklist, used for every PR in every repo, before the repo-specific checks.
-last_updated: 2026-11-26
+last_updated: 2026-12-11
 ---
 
 # PR review
@@ -44,8 +44,8 @@ last_updated: 2026-11-26
 
    For PRs into `main`:
    - **Approve:** aligned, no blocking findings, required CI green. Pending or long-running BDD runs are acceptable only if test evidence is attached.
-   - **Request changes:** at least one blocking finding the author must fix that needs judgement or real work. A lone *mechanical* fix, such as a version bump, is Approve with the fix requested (see `approval-criteria.md`).
-   - **Comment:** alignment is uncertain, an ADR is needed, or questions must be answered before a verdict.
+   - **Request changes:** at least one blocking finding the author must fix that needs judgement or real work. A lone *small* fix with a clear answer, such as a version bump, is Comment, then Approve once it is pushed (see `approval-criteria.md`).
+   - **Comment:** alignment is uncertain, an ADR is needed, questions must be answered before a verdict, or the only blocker is a small fix.
    
    Never recommend Approve while required CI fails, or while blocking findings remain. If the maintainer wants to override, state what they are overriding.
 7. **Draft the outputs:**
@@ -81,6 +81,7 @@ Every finding cites evidence: `path:line`, a CI job name, or a quoted line. If t
 
 ## Change log
 
+- 2026-12-11 — changed — verdict: a lone small fix means Comment, then Approve once it is pushed (replaces the 2026-09-28 rule) — Lester, reference-example-components#100
 - 2026-11-26 — added — security review for malicious code in PRs from external and first-time contributors, before CI approval or local testing — Lester, in conversation, #692
 
 - 2026-09-29 — changed — non-`main` PRs whose fixes belong on `main`: close, and open a maintainer-owned issue listing the fixes to carry over (replaces "ask the author to port to main") — Lester, #601
