@@ -32,7 +32,13 @@ last_updated: 2026-12-11
 4. **Run the deterministic checks.** Run the repo's script if it has one (`canvas_pr_checks.py` for `oda-canvas`), then read the diff.
    - **External authors, and first-time contributors above all: review for malicious code before anything runs it.** Do this before recommending that the maintainer approves workflow runs, checks the branch out or tests it locally. Read every changed line, and look for:
      - code that runs on install, build or test: npm `preinstall`/`postinstall`/`prepare` scripts and changes to other `package.json` scripts, `setup.py`, Makefiles, Dockerfile `RUN` steps, Helm hooks, and test fixtures that execute;
-     - changes to dependencies or lockfiles (`package-lock.json`, `requirements*.txt`, `go.sum`): new packages, typo-squatted names, registries or tarball URLs that aren't the default, versions that don't match the manifest;
+     - changes to dependencies or lockfiles (`uv.lock`, `package-lock.json`, `requirements*.txt`, `go.sum`): new packages, typo-squatted names, registries or tarball URLs that aren't the default, versions that don't match the manifest. **Check every changed lockfile entry against the official registry, not just by eye:**
+       - the download URL is on the official registry's host, and its hash matches the one the registry publishes for that version;
+       - each added package is a dependency that its parent package really declares;
+       - the version isn't a downgrade, and doesn't bring in a known vulnerability. One that was there before the PR is non-blocking: suggest a follow-up;
+       - whether the image build installs from the lockfile at all (`npm ci`, `npm install` and `uv sync` do; `uv pip install` doesn't). If it doesn't, say so, and check the manifest and Dockerfile with the same care.
+       
+       *Why:* lockfile diffs are long and often collapsed, so reviewers skip them. The hash proves only that the download matches the lockfile, not that the package is genuine. (learned 2026-12-11 from reference-example-components#100)
      - outbound network calls, or data sent anywhere new (tokens, cookies, env vars, kube credentials);
      - obfuscated, minified or encoded code, `eval`/`exec`/`Function()`, dynamic imports from URLs, and binaries or large generated files;
      - CI changes: workflow files, actions, `pull_request_target`, scripts that CI calls;
@@ -81,6 +87,7 @@ Every finding cites evidence: `path:line`, a CI job name, or a quoted line. If t
 
 ## Change log
 
+- 2026-12-11 — added — check every changed lockfile entry (source, hash, parent, version) against the official registry in external PRs — Lester, reference-example-components#100, confirmed as a rule
 - 2026-12-11 — changed — verdict: a lone small fix means Comment, then Approve once it is pushed (replaces the 2026-09-28 rule) — Lester, reference-example-components#100
 - 2026-11-26 — added — security review for malicious code in PRs from external and first-time contributors, before CI approval or local testing — Lester, in conversation, #692
 
