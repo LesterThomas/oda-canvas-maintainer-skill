@@ -1,52 +1,10 @@
 {
  "schemaVersion": 1,
  "org": "tmforum-oda",
- "periodStart": "2026-06-08",
- "generatedAt": "2026-12-07T06:04:44Z",
+ "periodStart": "2026-06-15",
+ "generatedAt": "2026-12-14T06:36:24Z",
  "rows": [
   {
-   "day": "2026-06-08",
-   "repo": "TMFOP006-Event-Management",
-   "openIssues": 0,
-   "openPRs": 0
-  },
-  {
-   "day": "2026-06-09",
-   "repo": "TMFOP006-Event-Management",
-   "openIssues": 0,
-   "openPRs": 0
-  },
-  {
-   "day": "2026-06-10",
-   "repo": "TMFOP006-Event-Management",
-   "openIssues": 0,
-   "openPRs": 0
-  },
-  {
-   "day": "2026-06-11",
-   "repo": "TMFOP006-Event-Management",
-   "openIssues": 0,
-   "openPRs": 0
-  },
-  {
-   "day": "2026-06-12",
-   "repo": "TMFOP006-Event-Management",
-   "openIssues": 0,
-   "openPRs": 0
-  },
-  {
-   "day": "2026-06-13",
-   "repo": "TMFOP006-Event-Management",
-   "openIssues": 0,
-   "openPRs": 0
-  },
-  {
-   "day": "2026-06-14",
-   "repo": "TMFOP006-Event-Management",
-   "openIssues": 0,
-   "openPRs": 0
-  },
-  {
    "day": "2026-06-15",
    "repo": "TMFOP006-Event-Management",
    "openIssues": 0,
@@ -1103,46 +1061,46 @@
    "openPRs": 0
   },
   {
-   "day": "2026-06-08",
-   "repo": "ai-canvas-architecture",
-   "openIssues": 1,
-   "openPRs": 3
+   "day": "2026-12-08",
+   "repo": "TMFOP006-Event-Management",
+   "openIssues": 2,
+   "openPRs": 0
   },
   {
-   "day": "2026-06-09",
-   "repo": "ai-canvas-architecture",
-   "openIssues": 1,
-   "openPRs": 3
+   "day": "2026-12-09",
+   "repo": "TMFOP006-Event-Management",
+   "openIssues": 2,
+   "openPRs": 0
   },
   {
-   "day": "2026-06-10",
-   "repo": "ai-canvas-architecture",
-   "openIssues": 1,
-   "openPRs": 3
+   "day": "2026-12-10",
+   "repo": "TMFOP006-Event-Management",
+   "openIssues": 2,
+   "openPRs": 0
   },
   {
-   "day": "2026-06-11",
-   "repo": "ai-canvas-architecture",
-   "openIssues": 1,
-   "openPRs": 3
+   "day": "2026-12-11",
+   "repo": "TMFOP006-Event-Management",
+   "openIssues": 2,
+   "openPRs": 0
   },
   {
-   "day": "2026-06-12",
-   "repo": "ai-canvas-architecture",
-   "openIssues": 1,
-   "openPRs": 3
+   "day": "2026-12-12",
+   "repo": "TMFOP006-Event-Management",
+   "openIssues": 2,
+   "openPRs": 0
   },
   {
-   "day": "2026-06-13",
-   "repo": "ai-canvas-architecture",
-   "openIssues": 1,
-   "openPRs": 3
+   "day": "2026-12-13",
+   "repo": "TMFOP006-Event-Management",
+   "openIssues": 2,
+   "openPRs": 0
   },
   {
-   "day": "2026-06-14",
-   "repo": "ai-canvas-architecture",
-   "openIssues": 1,
-   "openPRs": 3
+   "day": "2026-12-14",
+   "repo": "TMFOP006-Event-Management",
+   "openIssues": 2,
+   "openPRs": 0
   },
   {
    "day": "2026-06-15",
@@ -2201,46 +2159,46 @@
    "openPRs": 4
   },
   {
-   "day": "2026-06-08",
-   "repo": "ai-native-oda-canvas-workshop",
-   "openIssues": 0,
-   "openPRs": 0
+   "day": "2026-12-08",
+   "repo": "ai-canvas-architecture",
+   "openIssues": 1,
+   "openPRs": 4
   },
   {
-   "day": "2026-06-09",
-   "repo": "ai-native-oda-canvas-workshop",
-   "openIssues": 0,
-   "openPRs": 0
+   "day": "2026-12-09",
+   "repo": "ai-canvas-architecture",
+   "openIssues": 1,
+   "openPRs": 4
   },
   {
-   "day": "2026-06-10",
-   "repo": "ai-native-oda-canvas-workshop",
-   "openIssues": 0,
-   "openPRs": 0
+   "day": "2026-12-10",
+   "repo": "ai-canvas-architecture",
+   "openIssues": 1,
+   "openPRs": 4
   },
   {
-   "day": "2026-06-11",
-   "repo": "ai-native-oda-canvas-workshop",
-   "openIssues": 0,
-   "openPRs": 0
+   "day": "2026-12-11",
+   "repo": "ai-canvas-architecture",
+   "openIssues": 1,
+   "openPRs": 4
   },
   {
-   "day": "2026-06-12",
-   "repo": "ai-native-oda-canvas-workshop",
-   "openIssues": 0,
-   "openPRs": 0
+   "day": "2026-12-12",
+   "repo": "ai-canvas-architecture",
+   "openIssues": 1,
+   "openPRs": 4
   },
   {
-   "day": "2026-06-13",
-   "repo": "ai-native-oda-canvas-workshop",
-   "openIssues": 0,
-   "openPRs": 0
+   "day": "2026-12-13",
+   "repo": "ai-canvas-architecture",
+   "openIssues": 1,
+   "openPRs": 4
   },
   {
-   "day": "2026-06-14",
-   "repo": "ai-native-oda-canvas-workshop",
-   "openIssues": 0,
-   "openPRs": 0
+   "day": "2026-12-14",
+   "repo": "ai-canvas-architecture",
+   "openIssues": 1,
+   "openPRs": 4
   },
   {
    "day": "2026-06-15",
@@ -3299,46 +3257,46 @@
    "openPRs": 0
   },
   {
-   "day": "2026-06-08",
-   "repo": "canvas-prerequisites",
-   "openIssues": 1,
-   "openPRs": 1
+   "day": "2026-12-08",
+   "repo": "ai-native-oda-canvas-workshop",
+   "openIssues": 0,
+   "openPRs": 0
   },
   {
-   "day": "2026-06-09",
-   "repo": "canvas-prerequisites",
-   "openIssues": 1,
-   "openPRs": 1
+   "day": "2026-12-09",
+   "repo": "ai-native-oda-canvas-workshop",
+   "openIssues": 0,
+   "openPRs": 0
   },
   {
-   "day": "2026-06-10",
-   "repo": "canvas-prerequisites",
-   "openIssues": 1,
-   "openPRs": 1
+   "day": "2026-12-10",
+   "repo": "ai-native-oda-canvas-workshop",
+   "openIssues": 0,
+   "openPRs": 0
   },
   {
-   "day": "2026-06-11",
-   "repo": "canvas-prerequisites",
-   "openIssues": 1,
-   "openPRs": 1
+   "day": "2026-12-11",
+   "repo": "ai-native-oda-canvas-workshop",
+   "openIssues": 0,
+   "openPRs": 0
   },
   {
-   "day": "2026-06-12",
-   "repo": "canvas-prerequisites",
-   "openIssues": 1,
-   "openPRs": 1
+   "day": "2026-12-12",
+   "repo": "ai-native-oda-canvas-workshop",
+   "openIssues": 0,
+   "openPRs": 0
   },
   {
-   "day": "2026-06-13",
-   "repo": "canvas-prerequisites",
-   "openIssues": 1,
-   "openPRs": 1
+   "day": "2026-12-13",
+   "repo": "ai-native-oda-canvas-workshop",
+   "openIssues": 0,
+   "openPRs": 0
   },
   {
-   "day": "2026-06-14",
-   "repo": "canvas-prerequisites",
-   "openIssues": 1,
-   "openPRs": 1
+   "day": "2026-12-14",
+   "repo": "ai-native-oda-canvas-workshop",
+   "openIssues": 0,
+   "openPRs": 0
   },
   {
    "day": "2026-06-15",
@@ -4397,46 +4355,46 @@
    "openPRs": 1
   },
   {
-   "day": "2026-06-08",
-   "repo": "model-as-a-service-crds",
-   "openIssues": 0,
-   "openPRs": 0
+   "day": "2026-12-08",
+   "repo": "canvas-prerequisites",
+   "openIssues": 1,
+   "openPRs": 1
   },
   {
-   "day": "2026-06-09",
-   "repo": "model-as-a-service-crds",
-   "openIssues": 0,
-   "openPRs": 0
+   "day": "2026-12-09",
+   "repo": "canvas-prerequisites",
+   "openIssues": 1,
+   "openPRs": 1
   },
   {
-   "day": "2026-06-10",
-   "repo": "model-as-a-service-crds",
-   "openIssues": 0,
-   "openPRs": 0
+   "day": "2026-12-10",
+   "repo": "canvas-prerequisites",
+   "openIssues": 1,
+   "openPRs": 1
   },
   {
-   "day": "2026-06-11",
-   "repo": "model-as-a-service-crds",
-   "openIssues": 0,
-   "openPRs": 0
+   "day": "2026-12-11",
+   "repo": "canvas-prerequisites",
+   "openIssues": 1,
+   "openPRs": 1
   },
   {
-   "day": "2026-06-12",
-   "repo": "model-as-a-service-crds",
-   "openIssues": 0,
-   "openPRs": 0
+   "day": "2026-12-12",
+   "repo": "canvas-prerequisites",
+   "openIssues": 1,
+   "openPRs": 1
   },
   {
-   "day": "2026-06-13",
-   "repo": "model-as-a-service-crds",
-   "openIssues": 0,
-   "openPRs": 0
+   "day": "2026-12-13",
+   "repo": "canvas-prerequisites",
+   "openIssues": 1,
+   "openPRs": 1
   },
   {
-   "day": "2026-06-14",
-   "repo": "model-as-a-service-crds",
-   "openIssues": 0,
-   "openPRs": 0
+   "day": "2026-12-14",
+   "repo": "canvas-prerequisites",
+   "openIssues": 1,
+   "openPRs": 1
   },
   {
    "day": "2026-06-15",
@@ -5495,45 +5453,45 @@
    "openPRs": 0
   },
   {
-   "day": "2026-06-08",
-   "repo": "oda-agent-skills-marketplace",
-   "openIssues": 0,
+   "day": "2026-12-08",
+   "repo": "model-as-a-service-crds",
+   "openIssues": 1,
    "openPRs": 0
   },
   {
-   "day": "2026-06-09",
-   "repo": "oda-agent-skills-marketplace",
-   "openIssues": 0,
+   "day": "2026-12-09",
+   "repo": "model-as-a-service-crds",
+   "openIssues": 1,
    "openPRs": 0
   },
   {
-   "day": "2026-06-10",
-   "repo": "oda-agent-skills-marketplace",
-   "openIssues": 0,
+   "day": "2026-12-10",
+   "repo": "model-as-a-service-crds",
+   "openIssues": 1,
    "openPRs": 0
   },
   {
-   "day": "2026-06-11",
-   "repo": "oda-agent-skills-marketplace",
-   "openIssues": 0,
+   "day": "2026-12-11",
+   "repo": "model-as-a-service-crds",
+   "openIssues": 1,
    "openPRs": 0
   },
   {
-   "day": "2026-06-12",
-   "repo": "oda-agent-skills-marketplace",
-   "openIssues": 0,
+   "day": "2026-12-12",
+   "repo": "model-as-a-service-crds",
+   "openIssues": 1,
    "openPRs": 0
   },
   {
-   "day": "2026-06-13",
-   "repo": "oda-agent-skills-marketplace",
-   "openIssues": 0,
+   "day": "2026-12-13",
+   "repo": "model-as-a-service-crds",
+   "openIssues": 1,
    "openPRs": 0
   },
   {
-   "day": "2026-06-14",
-   "repo": "oda-agent-skills-marketplace",
-   "openIssues": 0,
+   "day": "2026-12-14",
+   "repo": "model-as-a-service-crds",
+   "openIssues": 1,
    "openPRs": 0
   },
   {
@@ -6593,46 +6551,46 @@
    "openPRs": 1
   },
   {
-   "day": "2026-06-08",
-   "repo": "oda-ca-docs",
-   "openIssues": 5,
-   "openPRs": 0
+   "day": "2026-12-08",
+   "repo": "oda-agent-skills-marketplace",
+   "openIssues": 2,
+   "openPRs": 3
   },
   {
-   "day": "2026-06-09",
-   "repo": "oda-ca-docs",
-   "openIssues": 5,
-   "openPRs": 0
+   "day": "2026-12-09",
+   "repo": "oda-agent-skills-marketplace",
+   "openIssues": 2,
+   "openPRs": 3
   },
   {
-   "day": "2026-06-10",
-   "repo": "oda-ca-docs",
-   "openIssues": 5,
-   "openPRs": 0
+   "day": "2026-12-10",
+   "repo": "oda-agent-skills-marketplace",
+   "openIssues": 2,
+   "openPRs": 3
   },
   {
-   "day": "2026-06-11",
-   "repo": "oda-ca-docs",
-   "openIssues": 5,
-   "openPRs": 0
+   "day": "2026-12-11",
+   "repo": "oda-agent-skills-marketplace",
+   "openIssues": 3,
+   "openPRs": 3
   },
   {
-   "day": "2026-06-12",
-   "repo": "oda-ca-docs",
-   "openIssues": 5,
-   "openPRs": 0
+   "day": "2026-12-12",
+   "repo": "oda-agent-skills-marketplace",
+   "openIssues": 3,
+   "openPRs": 3
   },
   {
-   "day": "2026-06-13",
-   "repo": "oda-ca-docs",
-   "openIssues": 5,
-   "openPRs": 0
+   "day": "2026-12-13",
+   "repo": "oda-agent-skills-marketplace",
+   "openIssues": 3,
+   "openPRs": 3
   },
   {
-   "day": "2026-06-14",
-   "repo": "oda-ca-docs",
-   "openIssues": 5,
-   "openPRs": 0
+   "day": "2026-12-14",
+   "repo": "oda-agent-skills-marketplace",
+   "openIssues": 3,
+   "openPRs": 3
   },
   {
    "day": "2026-06-15",
@@ -7691,46 +7649,46 @@
    "openPRs": 3
   },
   {
-   "day": "2026-06-08",
-   "repo": "oda-canvas",
-   "openIssues": 63,
-   "openPRs": 7
+   "day": "2026-12-08",
+   "repo": "oda-ca-docs",
+   "openIssues": 6,
+   "openPRs": 3
   },
   {
-   "day": "2026-06-09",
-   "repo": "oda-canvas",
-   "openIssues": 63,
-   "openPRs": 7
+   "day": "2026-12-09",
+   "repo": "oda-ca-docs",
+   "openIssues": 6,
+   "openPRs": 0
   },
   {
-   "day": "2026-06-10",
-   "repo": "oda-canvas",
-   "openIssues": 63,
-   "openPRs": 7
+   "day": "2026-12-10",
+   "repo": "oda-ca-docs",
+   "openIssues": 6,
+   "openPRs": 0
   },
   {
-   "day": "2026-06-11",
-   "repo": "oda-canvas",
-   "openIssues": 63,
-   "openPRs": 7
+   "day": "2026-12-11",
+   "repo": "oda-ca-docs",
+   "openIssues": 6,
+   "openPRs": 0
   },
   {
-   "day": "2026-06-12",
-   "repo": "oda-canvas",
-   "openIssues": 63,
-   "openPRs": 7
+   "day": "2026-12-12",
+   "repo": "oda-ca-docs",
+   "openIssues": 7,
+   "openPRs": 1
   },
   {
-   "day": "2026-06-13",
-   "repo": "oda-canvas",
-   "openIssues": 63,
-   "openPRs": 7
+   "day": "2026-12-13",
+   "repo": "oda-ca-docs",
+   "openIssues": 7,
+   "openPRs": 1
   },
   {
-   "day": "2026-06-14",
-   "repo": "oda-canvas",
-   "openIssues": 63,
-   "openPRs": 7
+   "day": "2026-12-14",
+   "repo": "oda-ca-docs",
+   "openIssues": 7,
+   "openPRs": 1
   },
   {
    "day": "2026-06-15",
@@ -8789,45 +8747,45 @@
    "openPRs": 11
   },
   {
-   "day": "2026-06-08",
-   "repo": "oda-component-ctk",
-   "openIssues": 12,
+   "day": "2026-12-08",
+   "repo": "oda-canvas",
+   "openIssues": 42,
    "openPRs": 3
   },
   {
-   "day": "2026-06-09",
-   "repo": "oda-component-ctk",
-   "openIssues": 12,
+   "day": "2026-12-09",
+   "repo": "oda-canvas",
+   "openIssues": 44,
+   "openPRs": 4
+  },
+  {
+   "day": "2026-12-10",
+   "repo": "oda-canvas",
+   "openIssues": 44,
+   "openPRs": 4
+  },
+  {
+   "day": "2026-12-11",
+   "repo": "oda-canvas",
+   "openIssues": 52,
    "openPRs": 3
   },
   {
-   "day": "2026-06-10",
-   "repo": "oda-component-ctk",
-   "openIssues": 12,
+   "day": "2026-12-12",
+   "repo": "oda-canvas",
+   "openIssues": 52,
    "openPRs": 3
   },
   {
-   "day": "2026-06-11",
-   "repo": "oda-component-ctk",
-   "openIssues": 12,
+   "day": "2026-12-13",
+   "repo": "oda-canvas",
+   "openIssues": 52,
    "openPRs": 3
   },
   {
-   "day": "2026-06-12",
-   "repo": "oda-component-ctk",
-   "openIssues": 12,
-   "openPRs": 3
-  },
-  {
-   "day": "2026-06-13",
-   "repo": "oda-component-ctk",
-   "openIssues": 12,
-   "openPRs": 3
-  },
-  {
-   "day": "2026-06-14",
-   "repo": "oda-component-ctk",
-   "openIssues": 12,
+   "day": "2026-12-14",
+   "repo": "oda-canvas",
+   "openIssues": 52,
    "openPRs": 3
   },
   {
@@ -9887,46 +9845,46 @@
    "openPRs": 4
   },
   {
-   "day": "2026-06-08",
-   "repo": "reference-example-components",
-   "openIssues": 7,
-   "openPRs": 1
+   "day": "2026-12-08",
+   "repo": "oda-component-ctk",
+   "openIssues": 13,
+   "openPRs": 4
   },
   {
-   "day": "2026-06-09",
-   "repo": "reference-example-components",
-   "openIssues": 7,
-   "openPRs": 1
+   "day": "2026-12-09",
+   "repo": "oda-component-ctk",
+   "openIssues": 13,
+   "openPRs": 4
   },
   {
-   "day": "2026-06-10",
-   "repo": "reference-example-components",
-   "openIssues": 7,
-   "openPRs": 1
+   "day": "2026-12-10",
+   "repo": "oda-component-ctk",
+   "openIssues": 13,
+   "openPRs": 4
   },
   {
-   "day": "2026-06-11",
-   "repo": "reference-example-components",
-   "openIssues": 7,
-   "openPRs": 1
+   "day": "2026-12-11",
+   "repo": "oda-component-ctk",
+   "openIssues": 13,
+   "openPRs": 4
   },
   {
-   "day": "2026-06-12",
-   "repo": "reference-example-components",
-   "openIssues": 7,
-   "openPRs": 1
+   "day": "2026-12-12",
+   "repo": "oda-component-ctk",
+   "openIssues": 13,
+   "openPRs": 4
   },
   {
-   "day": "2026-06-13",
-   "repo": "reference-example-components",
-   "openIssues": 7,
-   "openPRs": 1
+   "day": "2026-12-13",
+   "repo": "oda-component-ctk",
+   "openIssues": 13,
+   "openPRs": 4
   },
   {
-   "day": "2026-06-14",
-   "repo": "reference-example-components",
-   "openIssues": 7,
-   "openPRs": 1
+   "day": "2026-12-14",
+   "repo": "oda-component-ctk",
+   "openIssues": 13,
+   "openPRs": 4
   },
   {
    "day": "2026-06-15",
@@ -10983,6 +10941,48 @@
    "repo": "reference-example-components",
    "openIssues": 9,
    "openPRs": 9
+  },
+  {
+   "day": "2026-12-08",
+   "repo": "reference-example-components",
+   "openIssues": 8,
+   "openPRs": 8
+  },
+  {
+   "day": "2026-12-09",
+   "repo": "reference-example-components",
+   "openIssues": 8,
+   "openPRs": 9
+  },
+  {
+   "day": "2026-12-10",
+   "repo": "reference-example-components",
+   "openIssues": 8,
+   "openPRs": 9
+  },
+  {
+   "day": "2026-12-11",
+   "repo": "reference-example-components",
+   "openIssues": 10,
+   "openPRs": 4
+  },
+  {
+   "day": "2026-12-12",
+   "repo": "reference-example-components",
+   "openIssues": 10,
+   "openPRs": 5
+  },
+  {
+   "day": "2026-12-13",
+   "repo": "reference-example-components",
+   "openIssues": 10,
+   "openPRs": 5
+  },
+  {
+   "day": "2026-12-14",
+   "repo": "reference-example-components",
+   "openIssues": 10,
+   "openPRs": 5
   }
  ]
 }
