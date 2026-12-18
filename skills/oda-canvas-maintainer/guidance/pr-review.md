@@ -1,7 +1,7 @@
 ---
 name: pr-review
 description: Generic pull request review workflow and checklist, used for every PR in every repo, before the repo-specific checks.
-last_updated: 2026-12-11
+last_updated: 2026-12-15
 ---
 
 # PR review
@@ -49,11 +49,11 @@ last_updated: 2026-12-11
 6. **Decide the verdict.** First check the **base branch**. A PR into a branch other than `main` (for example `feature/ai-canvas-experimental-changes`) needs **no approval**: recommend **Comment**, and review on substance. Rules enforced on `main`, such as prerelease suffixes and CI checks, don't apply to the feature branch itself. If the PR fixes something that is also broken on `main`, **close the PR and open a maintainer-owned issue against `main`** that lists the fixes to carry over, credits the author, and says what is left out and why (for example unexplained or incorrect changes). Don't ask the contributor to re-raise it against `main`. Draft both the issue and a short closing comment that points to it and invites the author to pick up any item. *Why:* the maintainer keeps control of what reaches `main`, the useful fixes don't wait on the contributor, and the contributor is still credited. (learned 2026-09-29 from oda-canvas#601) *Why:* feature branches belong to their owners, and approval gates `main`, but fixes shouldn't be stranded on a side branch. (learned 2026-09-29 from eval review, oda-canvas#601)
 
    For PRs into `main`:
-   - **Approve:** aligned, no blocking findings, required CI green. Pending or long-running BDD runs are acceptable only if test evidence is attached.
+   - **Approve:** aligned, no blocking findings, required CI green. Pending or long-running BDD runs are acceptable only if test evidence is attached. Also Approve when the only change left is clearing a prerelease suffix, asking for it in the approval (see `approval-criteria.md`).
    - **Request changes:** at least one blocking finding the author must fix that needs judgement or real work. A lone *small* fix with a clear answer, such as a version bump, is Comment, then Approve once it is pushed (see `approval-criteria.md`).
    - **Comment:** alignment is uncertain, an ADR is needed, questions must be answered before a verdict, or the only blocker is a small fix.
    
-   Never recommend Approve while required CI fails, or while blocking findings remain. If the maintainer wants to override, state what they are overriding.
+   Never recommend Approve while required CI fails, or while blocking findings remain, except for the prerelease-suffix check when the suffix is the only change left. If the maintainer wants to override, state what they are overriding.
 7. **Draft the outputs:**
    - the summary comment;
    - inline comments;
@@ -87,6 +87,7 @@ Every finding cites evidence: `path:line`, a CI job name, or a quoted line. If t
 
 ## Change log
 
+- 2026-12-15 — changed — verdict: Approve when the only change left is clearing a prerelease suffix — Lester, oda-canvas#717
 - 2026-12-11 — added — check every changed lockfile entry (source, hash, parent, version) against the official registry in external PRs — Lester, reference-example-components#100, confirmed as a rule
 - 2026-12-11 — changed — verdict: a lone small fix means Comment, then Approve once it is pushed (replaces the 2026-09-28 rule) — Lester, reference-example-components#100
 - 2026-11-26 — added — security review for malicious code in PRs from external and first-time contributors, before CI approval or local testing — Lester, in conversation, #692

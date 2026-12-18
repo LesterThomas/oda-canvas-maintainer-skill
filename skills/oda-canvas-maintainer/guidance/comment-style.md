@@ -38,6 +38,8 @@ Use only the parts that the comment needs. A comment that answers the author's q
 4. Non-blocking points being moved to follow-up issues ("I've raised #… for …"). Write this as though the issues exist, because the maintainer creates them before posting.
 5. The next step, and who takes it.
 
+When the comment asks for a blocking fix, leave cosmetic nits out of it: typos, stray characters, list-marker or spacing churn. A nit next to a real blocker dilutes the request and adds a second round trip for something that doesn't matter. Record nits in the brief's **Non-blocking** list only, and don't raise them again in a re-review. (learned 2026-12-14 from oda-canvas#716)
+
 ## Inline comments (Conventional Comments)
 
 - Format: `<label> [(blocking|non-blocking)]: <subject>`, then a short explanation of **why**.
@@ -57,6 +59,7 @@ Use only the parts that the comment needs. A comment that answers the author's q
 When a PR comes from a coding agent (for example the Copilot SWE agent), draft instructions as `@copilot - <imperative steps>`, linking the relevant docs. An example is "follow the instructions in docs/developer/work-with-dockerimages.md to…" (#571). Use numbered steps and exact file paths, because agents follow instructions literally.
 
 ## Change log
+- 2026-12-14 — added — leave cosmetic nits out of a comment that asks for a blocking fix; keep them in the brief — Lester's posted #716 review, confirmed as a rule
 
 - 2026-12-11 — added — when the author asked a question, answer it with the reason and stop: no recap, no list of obvious edits — Lester's posted #100 comment (reference-example-components), confirmed as a rule
 - 2026-09-29 — added — stay on the question asked; side topics go in the brief, not the reply — Lester's posted #70 reply, confirmed as a rule

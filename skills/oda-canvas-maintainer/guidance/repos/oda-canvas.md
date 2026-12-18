@@ -1,7 +1,7 @@
 ---
 name: repo-oda-canvas
 description: Conventions and checks specific to tmforum-oda/oda-canvas, the main ODA Canvas Reference Implementation repo.
-last_updated: 2026-12-09
+last_updated: 2026-12-15
 ---
 
 # tmforum-oda/oda-canvas
@@ -36,7 +36,7 @@ These rules gate merges into **`main`**. For PRs into other branches, such as `f
 
 This is the most common source of blocking findings.
 
-- **Prerelease suffixes** (for example `LT5`, `-JS3`) are used while developing and **must be empty before merge**. CI fails otherwise, but explain it kindly: "clear the `…PrereleaseSuffix` values before we merge". This is blocking.
+- **Prerelease suffixes** (for example `LT5`, `-JS3`) are used while developing and **must be empty before merge**. CI fails otherwise, but explain it kindly: "clear the `…PrereleaseSuffix` values before we merge". It blocks the merge, but not the approval: when it is the only change left, approve and ask for it in the approval comment (`approval-criteria.md`).
 - **Operator or service source changed means the image version must be bumped** in the `valuesYamlFile` and `valuesPathVersion` recorded in `automation/generators/dockerbuild-workflow-generator/dockerbuild-config.yaml`. The same version must also be bumped in the sub-chart's own `values.yaml` where it has one (#573). This is blocking.
 - **Chart content changed means `Chart.yaml` `version` must be bumped** (at least a patch bump, #516), with a changelog comment in `Chart.yaml`. If a sub-chart version changes, the `canvas-oda` umbrella dependency and `Chart.lock` must follow (`helm dependency update`). This is blocking.
 - **Generated workflow files must not be hand-edited.** `.github/workflows/dockerbuild-*.yml` and `check-no-prerelease-suffixes-in-PR.yml` are generated. A new image is added to `dockerbuild-config.yaml`, and the workflows are regenerated as in `docs/developer/work-with-dockerimages.md` (#596). This is blocking.
@@ -89,6 +89,7 @@ Work specific to an operator that has its own repo (ADR-0022), for example event
 
 ## Change log
 
+- 2026-12-15 — changed — a prerelease suffix blocks the merge, not the approval — Lester, #717
 - 2026-12-09 — changed — use cases and implementation-agnostic BDD features stay in `oda-canvas` as the conformance suite; only single-implementation features move with a split-out operator (replaces "including its BDD features") — Lester, in conversation
 - 2026-09-29 — added — versioning and suffix rules apply to PRs into `main` only — Lester's review of the #601 eval runs
 - 2026-09-28 — added — split-out operators own their work and BDD features; close old oda-canvas issues with a pointer — Lester, sweep batch 1
