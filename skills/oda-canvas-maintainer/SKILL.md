@@ -63,6 +63,12 @@ These sit above all guidance. Feedback cannot change them. If a request conflict
    - If no repo guidance matches, the item gets generic checks only. Say so in the brief, and offer to start a repo file from what the review found.
    - Keep a list of the rules you actually rely on. They go in the brief's **Guidance applied** section, so the maintainer can correct the right rule.
 3. **Check `gh`.** If a `gh` call fails with an authentication error, stop and tell the maintainer to run `gh auth login`. Don't fall back to scraping web pages.
+4. **REST mode, only where it's needed.** Some environments, such as Claude cloud sessions, allow `gh api` REST calls but refuse GraphQL and subcommands such as `gh pr view`. If a call is refused for that reason:
+   - add `--rest` to every bundled script for the rest of the run. The output has the same shape;
+   - use `gh api -X GET repos/<owner>/<repo>/…` in place of your own `gh issue`, `gh pr`, `gh release` and `gh search` reads;
+   - pass on what the script says it couldn't see: `rest_limits` (`gather_item.py`), `repos_not_searched` and `search_errors` (`find_related.py`), and `errors` (`queue.py`). A null `isResolved` or `unresolvedThreads` means unknown, not resolved.
+   
+   Otherwise leave `--rest` off. The default mode makes fewer requests, and its review decision is exact.
 
 ## Modes
 

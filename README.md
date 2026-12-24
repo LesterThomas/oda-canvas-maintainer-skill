@@ -56,6 +56,10 @@ On macOS or Linux, use `ln -s <repo>/skills/oda-canvas-maintainer ~/.claude/skil
 - the `gh` CLI, authenticated with `gh auth login` and with read access to `tmforum-oda`;
 - Python 3.10+, standard library only.
 
+**REST mode:** the scripts use GraphQL and `gh` subcommands by default. Where those are blocked, as in Claude cloud sessions, add `--rest` to any script in `skills/oda-canvas-maintainer/scripts/` to use only `gh api` REST calls. It is still read-only and gives the same output, with these differences:
+- it makes more requests: `queue.py` needs at least one per open item;
+- the overall review decision is an estimate, and whether review threads are resolved may be unknown. `gather_item.py` lists such gaps under `rest_limits`.
+
 **Optional config:** copy [`assets/config.example.yaml`](skills/oda-canvas-maintainer/assets/config.example.yaml) to `~/.config/oda-canvas-maintainer/config.yaml` and edit it. Drafts are saved to `~/.oda-canvas-maintainer/drafts/`.
 
 ## Layout
@@ -65,7 +69,7 @@ skills/oda-canvas-maintainer/     # same layout as oda-agent-skills-marketplace 
 ├── SKILL.md                      # workflow, fixed principles, brief format, learning loop
 ├── guidance/                     # LIVING: updated from maintainer feedback
 ├── references/sources.md         # verified best-practice sources (static)
-├── scripts/                      # read-only helpers (gather_item, canvas_pr_checks, draft_diff)
+├── scripts/                      # read-only helpers (gather_item, canvas_pr_checks, draft_diff…); --rest for REST only
 └── assets/config.example.yaml
 research/                         # Phase 1 evidence behind the seed guidance
 spec/                             # spec.md + tasks.md

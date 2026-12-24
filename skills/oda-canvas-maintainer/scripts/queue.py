@@ -1,6 +1,7 @@
 """Rank open issues and PRs across repos for the maintainer queue, or list backlog-sweep batches.
 
-Read-only. One paginated GraphQL query per repo. Ranking follows
+Read-only. One paginated GraphQL query per repo, or with --rest, one REST request or more per
+open item (slower). Ranking follows
 guidance/queue-priorities.md (the model may re-rank if that guidance changes):
 
   1 security?           vulnerability-disclosure language in an item < 90 days old
@@ -18,8 +19,8 @@ Also reports workflows whose latest run on each repo's default branch failed
 
 Usage:
     python queue.py [--repos a/b,c/d] [--maintainer X] [--co-maintainers a,b]
-                    [--no-response-days 7] [--stale-days 60] [--limit 15] [--format md|json]
-    python queue.py --sweep [--repos ...] [--batch-size 10] [--offset 0]     # backlog sweep batches
+                    [--no-response-days 7] [--stale-days 60] [--limit 15] [--format md|json] [--rest]
+    python queue.py --sweep [--repos ...] [--batch-size 10] [--offset 0] [--rest]     # backlog sweep batches
 """
 
 from __future__ import annotations
@@ -31,7 +32,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _gh import GhError, emit, gh_json, graphql  # noqa: E402
+import _rest  # noqa: E402
+from _gh import REST_HELP, GhError, emit, gh_json, graphql, use_rest  # noqa: E402
 
 DEFAULT_REPOS = [
     "tmforum-oda/oda-canvas", "tmforum-oda/reference-example-components", "tmforum-oda/oda-helm-charts",
@@ -98,14 +100,17 @@ def fetch(repo: str, with_prs: bool, with_issues: bool) -> tuple[list, list]:
     return prs, issues
 
 
-def broken_workflows(repo: str, max_age_days: int = 60) -> list[dict]:
+def broken_workflows(repo: str, max_age_days: int = 60, rest: bool = False) -> list[dict]:
     """Workflows whose most recent completed run on the default branch failed within max_age_days.
 
     Older failures are left out: a workflow whose last run failed months ago is usually a
     dormant guard (e.g. "image tag already exists"), not live breakage."""
-    default = gh_json(["repo", "view", repo, "--json", "defaultBranchRef"])["defaultBranchRef"]["name"]
-    runs = gh_json(["run", "list", "-R", repo, "--branch", default, "--limit", "200",
-                    "--json", "workflowName,conclusion,status,createdAt,url,event"]) or []
+    if rest:
+        default, runs = _rest.branch_runs(repo, limit=200)
+    else:
+        default = gh_json(["repo", "view", repo, "--json", "defaultBranchRef"])["defaultBranchRef"]["name"]
+        runs = gh_json(["run", "list", "-R", repo, "--branch", default, "--limit", "200",
+                        "--json", "workflowName,conclusion,status,createdAt,url,event"]) or []
     bad = ("failure", "timed_out", "startup_failure")
     latest: dict[str, dict] = {}
     for r in runs:  # newest first
@@ -246,7 +251,10 @@ def main() -> None:
     ap.add_argument("--sweep", action="store_true", help="list open issues for a backlog sweep instead of the queue")
     ap.add_argument("--batch-size", type=int, default=10)
     ap.add_argument("--offset", type=int, default=0)
+    ap.add_argument("--rest", action="store_true", help=REST_HELP)
     a = ap.parse_args()
+    if a.rest:
+        use_rest()
 
     me = a.maintainer
     maintainers = {me, *[x for x in a.co_maintainers.split(",") if x]}
@@ -254,13 +262,13 @@ def main() -> None:
     items, errors, broken = [], [], []
     for repo in [r.strip() for r in a.repos.split(",") if r.strip()]:
         try:
-            prs, issues = fetch(repo, with_prs=not a.sweep, with_issues=True)
+            prs, issues = (_rest.fetch_open if a.rest else fetch)(repo, with_prs=not a.sweep, with_issues=True)
         except GhError as exc:
             errors.append(f"{repo}: {exc}")
             continue
         if not a.sweep:
             try:
-                broken += broken_workflows(repo, a.stale_days)
+                broken += broken_workflows(repo, a.stale_days, rest=a.rest)
             except GhError as exc:
                 errors.append(f"{repo} workflows: {exc}")
         items += [analyse(repo, n, "pr", me, maintainers, now, a.no_response_days, a.stale_days) for n in prs]

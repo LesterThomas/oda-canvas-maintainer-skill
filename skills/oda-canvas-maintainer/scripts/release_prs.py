@@ -8,7 +8,7 @@ misses squashed ones, so neither is enough alone.
 
 Usage:
     python release_prs.py --clone <path to a local clone> --since canvas-oda-1.2.5
-        [--repo tmforum-oda/oda-canvas] [--to origin/main] [--notes <notes.md>]
+        [--repo tmforum-oda/oda-canvas] [--to origin/main] [--notes <notes.md>] [--rest]
 
 Run `git fetch origin --tags` in the clone first. Output: one tab-separated
 line per PR (number, author, merged date, base branch, title), oldest first.
@@ -24,7 +24,8 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
-from _gh import GhError, gh_json
+import _rest
+from _gh import REST_HELP, GhError, gh_json, use_rest
 
 LIMIT = 500
 
@@ -46,19 +47,25 @@ def main() -> int:
     ap.add_argument("--to", default="origin/main", help="tag or branch being released")
     ap.add_argument("--repo", default="tmforum-oda/oda-canvas")
     ap.add_argument("--notes", help="release notes file to check for missing PRs")
+    ap.add_argument("--rest", action="store_true", help=REST_HELP)
     args = ap.parse_args()
+    if args.rest:
+        use_rest()
 
     commits = set(git(args.clone, "rev-list", f"{args.since}..{args.to}").split())
     # A PR can be merged into a branch before the previous release and reach
     # main after it, so search from 90 days earlier; the commits decide.
     since = int(git(args.clone, "log", "-1", "--format=%ct", args.since)) - 90 * 86400
     day = datetime.fromtimestamp(since, timezone.utc).strftime("%Y-%m-%d")
-    prs = gh_json([
-        "pr", "list", "-R", args.repo, "--state", "merged", "--limit", str(LIMIT),
-        "--search", f"merged:>={day}",
-        "--json", "number,title,author,mergedAt,baseRefName,mergeCommit",
-    ])
-    if len(prs) >= LIMIT:
+    if args.rest:
+        prs = _rest.merged_prs(args.repo, day)  # has no limit
+    else:
+        prs = gh_json([
+            "pr", "list", "-R", args.repo, "--state", "merged", "--limit", str(LIMIT),
+            "--search", f"merged:>={day}",
+            "--json", "number,title,author,mergedAt,baseRefName,mergeCommit",
+        ])
+    if not args.rest and len(prs) >= LIMIT:
         print(f"warning: the search reached its limit of {LIMIT} PRs, so some may be missing", file=sys.stderr)
 
     found = [p for p in prs if (p.get("mergeCommit") or {}).get("oid") in commits]

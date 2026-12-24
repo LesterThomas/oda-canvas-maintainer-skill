@@ -7,8 +7,8 @@ sentences removed/added, verdict change, and a line diff. The model turns
 meaningful differences into *proposed* guidance changes (never applied silently).
 
 Usage:
-    python draft_diff.py <draft.md> [--maintainer LesterThomas]
-    python draft_diff.py --all <drafts_dir> [--maintainer LesterThomas]   # every undiffed draft
+    python draft_diff.py <draft.md> [--maintainer LesterThomas] [--rest]
+    python draft_diff.py --all <drafts_dir> [--maintainer LesterThomas] [--rest]   # every undiffed draft
 
 Draft file format (written by the skill):
     ---
@@ -36,7 +36,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _gh import emit  # noqa: E402
+from _gh import REST_HELP, emit  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 VERDICT_MAP = {"APPROVED": "Approve", "CHANGES_REQUESTED": "Request changes", "COMMENTED": "Comment"}
@@ -63,14 +63,14 @@ def sentences(text: str) -> list[str]:
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+|\s-\s", text) if len(s.strip()) > 3]
 
 
-def compare(draft_path: Path, maintainer: str) -> dict:
+def compare(draft_path: Path, maintainer: str, rest: bool = False) -> dict:
     meta, draft = read_draft(draft_path)
     if not meta.get("repo") or not meta.get("number"):
         return {"draft": str(draft_path), "error": "draft has no repo/number frontmatter"}
     if not meta["number"].isdigit():
         return {"draft": str(draft_path), "status": "new-item draft (no existing item to compare with yet)"}
     proc = subprocess.run([sys.executable, str(HERE / "gather_item.py"), meta["repo"], meta["number"],
-                           "--maintainer", maintainer, "--no-diff"],
+                           "--maintainer", maintainer, "--no-diff", *(["--rest"] if rest else [])],
                           capture_output=True, text=True, encoding="utf-8")
     if proc.returncode != 0:
         return {"draft": str(draft_path), "error": proc.stderr.strip()[-500:]}
@@ -113,14 +113,15 @@ def main() -> None:
     ap.add_argument("draft", nargs="?")
     ap.add_argument("--all", metavar="DRAFTS_DIR")
     ap.add_argument("--maintainer", default="LesterThomas")
+    ap.add_argument("--rest", action="store_true", help=REST_HELP)
     a = ap.parse_args()
     if a.all:
         paths = sorted(Path(a.all).expanduser().glob("*.md"))
         briefs = [p for p in paths if not re.search(r"(\.learned|\.comment(\.learned)?|\.body)\.md$", p.name)
                   and not p.name.startswith("sweep-")]
-        emit([compare(p, a.maintainer) for p in briefs])
+        emit([compare(p, a.maintainer, a.rest) for p in briefs])
     elif a.draft:
-        emit(compare(Path(a.draft).expanduser(), a.maintainer))
+        emit(compare(Path(a.draft).expanduser(), a.maintainer, a.rest))
     else:
         ap.error("give a draft file or --all <drafts_dir>")
 

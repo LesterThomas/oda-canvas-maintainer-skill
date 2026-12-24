@@ -5,7 +5,7 @@ Read-only: every GitHub call goes through _gh.run_gh, which refuses writes.
 Usage:
     python gather_item.py <url | owner/repo number | repo number>
         [--maintainer LesterThomas] [--co-maintainers a,b,c]
-        [--max-diff-chars 60000] [--max-file-diff-chars 8000] [--no-diff]
+        [--max-diff-chars 60000] [--max-file-diff-chars 8000] [--no-diff] [--rest]
 
 Output (stdout, JSON): item metadata, body, conversation, reviews and review
 threads (PRs), CI checks, linked items, changed files and a truncated diff,
@@ -16,6 +16,9 @@ plus derived fields the skill uses directly:
   - copilot_comments: Copilot review comments, separated for triage
   - attachments: links to uploaded files (e.g. BDD test-report PDFs)
   - posted_by_me: the maintainer's own comments/reviews (learning-loop input)
+
+With --rest, it uses only GitHub's REST API and adds rest_limits: what REST
+couldn't show, or could only estimate.
 """
 
 from __future__ import annotations
@@ -26,7 +29,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _gh import GhError, emit, graphql, gh_json, parse_target, run_gh  # noqa: E402
+import _rest  # noqa: E402
+from _gh import REST_HELP, GhError, emit, graphql, gh_json, parse_target, run_gh, use_rest  # noqa: E402
 
 COPILOT_LOGINS = {"copilot-pull-request-reviewer", "Copilot", "copilot"}
 ATTACH_RE = re.compile(r"https://github\.com/user-attachments/(?:files|assets)/[^\s)\]\"'<>]+")
@@ -121,8 +125,11 @@ def truncate_diff(diff: str, max_total: int, max_file: int) -> tuple[str, dict]:
 
 
 def linked_threads(owner: str, name: str, number: int, texts: list[str], extra: list[int],
-                   maintainers: set[str], limit: int = 8) -> list[dict]:
-    """Full comment threads of associated issues/PRs: closing issues plus #refs and same-org links in the text."""
+                   maintainers: set[str], limit: int = 8, rest: bool = False,
+                   unread: list[str] | None = None) -> list[dict]:
+    """Full comment threads of associated issues/PRs: closing issues plus #refs and same-org links in the text.
+
+    References that couldn't be read are added to `unread`, if given."""
     refs: list[tuple[str, str, int]] = [(owner, name, n) for n in extra]
     for t in texts:
         for m in REF_RE.finditer(t or ""):
@@ -139,8 +146,13 @@ def linked_threads(owner: str, name: str, number: int, texts: list[str], extra: 
             out.append({"note": f"more references not fetched (limit {limit})"})
             break
         try:
-            node = graphql(THREAD_QUERY, owner=ref[0], name=ref[1], number=ref[2])["repository"]["issueOrPullRequest"]
+            if rest:
+                node = _rest.fetch_thread(*ref)
+            else:
+                node = graphql(THREAD_QUERY, owner=ref[0], name=ref[1], number=ref[2])["repository"]["issueOrPullRequest"]
         except GhError:
+            if unread is not None:
+                unread.append(f"{ref[0]}/{ref[1]}#{ref[2]}")
             continue
         if not node:
             continue
@@ -173,7 +185,11 @@ def main() -> None:
     ap.add_argument("--max-diff-chars", type=int, default=60000)
     ap.add_argument("--max-file-diff-chars", type=int, default=8000)
     ap.add_argument("--no-diff", action="store_true")
+    ap.add_argument("--rest", action="store_true", help=REST_HELP)
     a = ap.parse_args()
+
+    if a.rest:
+        use_rest()
 
     owner, name, number = parse_target(a.target)
     me = a.maintainer
@@ -181,12 +197,15 @@ def main() -> None:
     maintainers = {me, *co}
 
     try:
-        kind = graphql(KIND_QUERY, owner=owner, name=name, number=number)["repository"]["issueOrPullRequest"]
-        if not kind:
-            raise SystemExit(f"{owner}/{name}#{number} not found")
-        is_pr = kind["__typename"] == "PullRequest"
-        node = graphql(PR_QUERY if is_pr else ISSUE_QUERY, owner=owner, name=name, number=number)["repository"][
-            "pullRequest" if is_pr else "issue"]
+        if a.rest:
+            is_pr, node, rest_limits = _rest.fetch_item(owner, name, number)
+        else:
+            kind = graphql(KIND_QUERY, owner=owner, name=name, number=number)["repository"]["issueOrPullRequest"]
+            if not kind:
+                raise SystemExit(f"{owner}/{name}#{number} not found")
+            is_pr = kind["__typename"] == "PullRequest"
+            node = graphql(PR_QUERY if is_pr else ISSUE_QUERY, owner=owner, name=name, number=number)["repository"][
+                "pullRequest" if is_pr else "issue"]
     except GhError as exc:
         raise SystemExit(str(exc))
 
@@ -240,7 +259,9 @@ def main() -> None:
                                 "replies": [c for c in tc[1:]]})
         result["reviews"] = reviews
         result["reviewThreads"] = threads
-        result["unresolvedThreads"] = sum(1 for t in threads if not t["isResolved"] and not t["isOutdated"])
+        # isResolved is None when REST mode can't tell.
+        result["unresolvedThreads"] = (None if any(t["isResolved"] is None for t in threads) else
+                                       sum(1 for t in threads if not t["isResolved"] and not t["isOutdated"]))
         rollup = (node["commits"]["nodes"] or [{}])[0].get("commit", {}).get("statusCheckRollup") or {}
         checks = []
         for c in (rollup.get("contexts") or {}).get("nodes", []):
@@ -254,7 +275,8 @@ def main() -> None:
         result["copilot_comments"] = copilot
         if not a.no_diff:
             try:
-                diff = run_gh(["pr", "diff", str(number), "-R", f"{owner}/{name}"])
+                diff = (_rest.pr_diff(owner, name, number) if a.rest else
+                        run_gh(["pr", "diff", str(number), "-R", f"{owner}/{name}"]))
                 d, rep = truncate_diff(diff, a.max_diff_chars, a.max_file_diff_chars)
                 result["diff"] = d
                 result["truncation"]["diff"] = bool(rep["clipped"] or rep["omitted"])
@@ -299,8 +321,13 @@ def main() -> None:
     # Associated issues/PRs with their full discussions (decisions often live there, not in the title).
     extra = [i["number"] for i in result.get("closingIssues", [])]
     extra += [i["number"] for i in result.get("linkedItems", []) if i.get("type") == "Issue"]
+    unread: list[str] = []
     result["linked_issue_threads"] = linked_threads(owner, name, number, [node["title"], result["body"]],
-                                                    extra, maintainers)
+                                                    extra, maintainers, rest=a.rest, unread=unread)
+    if a.rest:
+        if unread:
+            rest_limits.append("Linked items that couldn't be read (missing, or no access): " + ", ".join(unread))
+        result["rest_limits"] = rest_limits
     result["maintainer_comments_in_linked_threads"] = [
         {"item": t["number"], "author": c["author"], "createdAt": c["createdAt"], "body": c["body"]}
         for t in result["linked_issue_threads"] if "comments" in t for c in t["comments"] if c["is_maintainer"]]

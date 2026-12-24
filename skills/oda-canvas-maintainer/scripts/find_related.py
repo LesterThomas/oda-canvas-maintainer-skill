@@ -2,13 +2,15 @@
 
 Read-only. Builds several searches from the item's title and body (title
 keywords, backticked identifiers, CamelCase/kebab names, quoted error lines),
-runs them with `gh search issues --include-prs`, and scores candidates by how
+runs them with `gh search issues --include-prs` (or REST search, with --rest), and scores candidates by how
 many searches hit them and by title-word overlap. Returns *candidates only*:
 the model must read them and confirm; a duplicate needs the same problem.
 
 Usage:
-    python find_related.py <url | [owner/]repo number> [--repos a/b,c/d] [--limit 10]
-    python find_related.py --text "free text to search for" [--repos ...]
+    python find_related.py <url | [owner/]repo number> [--repos a/b,c/d] [--limit 10] [--rest]
+    python find_related.py --text "free text to search for" [--repos ...] [--rest]
+
+With --rest, the output adds repos_not_searched (no access) and search_errors.
 """
 
 from __future__ import annotations
@@ -19,7 +21,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _gh import GhError, emit, gh_json, parse_target  # noqa: E402
+import _rest  # noqa: E402
+from _gh import REST_HELP, GhError, emit, gh_json, parse_target, use_rest  # noqa: E402
 
 DEFAULT_REPOS = [
     "tmforum-oda/oda-canvas", "tmforum-oda/reference-example-components", "tmforum-oda/oda-helm-charts",
@@ -83,7 +86,10 @@ def main() -> None:
     ap.add_argument("--text")
     ap.add_argument("--repos", default=",".join(DEFAULT_REPOS))
     ap.add_argument("--limit", type=int, default=10)
+    ap.add_argument("--rest", action="store_true", help=REST_HELP)
     a = ap.parse_args()
+    if a.rest:
+        use_rest()
     repos = [r.strip() for r in a.repos.split(",") if r.strip()]
 
     self_ref = None
@@ -93,8 +99,10 @@ def main() -> None:
         owner, name, number = parse_target(a.target)
         self_ref = (f"{owner}/{name}", number)
         try:
-            item = gh_json(["issue", "view", str(number), "-R", f"{owner}/{name}", "--json", "title,body"])
-        except GhError:
+            item = _rest.issue(f"{owner}/{name}", number) if a.rest else gh_json(["issue", "view", str(number), "-R", f"{owner}/{name}", "--json", "title,body"])
+        except GhError as exc:
+            if a.rest:
+                raise SystemExit(str(exc))
             item = gh_json(["pr", "view", str(number), "-R", f"{owner}/{name}", "--json", "title,body"])
         title, body = item["title"], item.get("body") or ""
     else:
@@ -102,8 +110,17 @@ def main() -> None:
 
     queries = build_queries(title, body)
     cands: dict[tuple[str, int], dict] = {}
+    search_errors: list[str] = []
+
+    def rest_search(q: str, repos: list[str], limit: int) -> list[dict]:
+        try:
+            return _rest.search(q, repos, limit)
+        except GhError as exc:
+            search_errors.append(f"{q}: {exc}")
+            return []
+
     for q in queries:
-        for hit in search(q, repos, 15):
+        for hit in (rest_search if a.rest else search)(q, repos, 15):
             key = (hit["repository"]["nameWithOwner"], hit["number"])
             if key == self_ref:
                 continue
@@ -118,8 +135,16 @@ def main() -> None:
         c["title_overlap"] = round(overlap, 2)
         c["score"] = round(len(c["matched_queries"]) + 3 * overlap, 2)
     ranked = sorted(cands.values(), key=lambda c: -c["score"])[: a.limit]
+    extra = {}
+    if a.rest:
+        found = {key[0] for key in cands}
+        try:
+            extra["repos_not_searched"] = _rest.unsearchable([r for r in repos if r not in found])
+        except GhError as exc:
+            search_errors.append(f"checking which repos can be searched: {exc}")
+        extra["search_errors"] = search_errors
     emit({"source": {"title": title, "item": f"{self_ref[0]}#{self_ref[1]}" if self_ref else None},
-          "queries": queries, "repos": repos, "candidates": ranked,
+          "queries": queries, "repos": repos, "candidates": ranked, **extra,
           "note": "Candidates only. Read each one; call it a duplicate only if it is the same problem."})
 
 

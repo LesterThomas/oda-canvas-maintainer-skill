@@ -4,6 +4,8 @@ Every script in this skill goes through ``run_gh`` so the read-only guarantee
 is enforced in one place: any ``gh`` subcommand that could write to GitHub is
 refused before it runs, and ``gh api`` is only allowed with GET (GraphQL
 queries are allowed; GraphQL mutations are refused).
+
+With a script's ``--rest`` option, only ``gh api`` REST calls are allowed (see _rest.py).
 """
 
 from __future__ import annotations
@@ -24,8 +26,19 @@ _READ_ONLY = {
 }
 
 
+REST_HELP = ("use only GitHub's REST API, for environments that block GraphQL and gh subcommands "
+             "(e.g. Claude cloud sessions)")
+_rest_only = False
+
+
 class GhError(RuntimeError):
     pass
+
+
+def use_rest() -> None:
+    """Switch to REST mode: any GraphQL or gh subcommand call is an error from now on."""
+    global _rest_only
+    _rest_only = True
 
 
 def _check_read_only(args: list[str]) -> None:
@@ -56,6 +69,8 @@ def _check_read_only(args: list[str]) -> None:
 def run_gh(args: list[str], *, check: bool = True) -> str:
     """Run a read-only gh command and return stdout as text."""
     _check_read_only(args)
+    if _rest_only and (args[0] != "api" or "graphql" in args[1:]):
+        raise GhError(f"gh {' '.join(args[:2])} is not a REST call, so it can't run in REST mode")
     try:
         proc = subprocess.run(
             ["gh", *args], capture_output=True, text=True, encoding="utf-8", errors="replace"

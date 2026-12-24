@@ -18,11 +18,12 @@ them (see guidance/repos/oda-canvas.md). Checks:
   possible-reformat           large near-symmetric Python diffs (formatting churn hides logic)
 
 Usage:
-    python canvas_pr_checks.py <url | [owner/]repo number>
+    python canvas_pr_checks.py <url | [owner/]repo number> [--rest]
 """
 
 from __future__ import annotations
 
+import argparse
 import base64
 import json
 import re
@@ -30,7 +31,8 @@ import sys
 from pathlib import Path, PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _gh import GhError, emit, gh_json, parse_target, run_gh  # noqa: E402
+import _rest  # noqa: E402
+from _gh import REST_HELP, GhError, emit, gh_json, parse_target, run_gh, use_rest  # noqa: E402
 
 GEN_CONFIG = "automation/generators/dockerbuild-workflow-generator/dockerbuild-config.yaml"
 GENERATED_WF_RE = re.compile(r"^\.github/workflows/(dockerbuild-.*\.ya?ml|check-no-prerelease-suffixes-in-PR\.ya?ml)$")
@@ -192,12 +194,22 @@ def path_matches(path: str, pattern: str) -> bool:
 # ---------- main ----------
 
 def main() -> None:
-    owner, name, number = parse_target(sys.argv[1:] or ["--help"])
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("target", nargs="+")
+    ap.add_argument("--rest", action="store_true", help=REST_HELP)
+    a = ap.parse_args()
+    if a.rest:
+        use_rest()
+
+    owner, name, number = parse_target(a.target)
     repo = Repo(owner, name)
     try:
-        pr = gh_json(["pr", "view", str(number), "-R", repo.slug, "--json", "headRefOid,baseRefOid,baseRefName,title,isCrossRepository"])
-        files = [json.loads(l) for l in run_gh(["api", "-X", "GET", f"repos/{repo.slug}/pulls/{number}/files",
-                                                  "-f", "per_page=100", "--paginate", "--jq", ".[]"]).splitlines() if l.strip()]
+        if a.rest:
+            pr, files = _rest.pr_refs(repo.slug, number), _rest.pr_files(repo.slug, number)
+        else:
+            pr = gh_json(["pr", "view", str(number), "-R", repo.slug, "--json", "headRefOid,baseRefOid,baseRefName,title,isCrossRepository"])
+            files = [json.loads(l) for l in run_gh(["api", "-X", "GET", f"repos/{repo.slug}/pulls/{number}/files",
+                                                      "-f", "per_page=100", "--paginate", "--jq", ".[]"]).splitlines() if l.strip()]
     except GhError as exc:
         raise SystemExit(str(exc))
 
