@@ -172,27 +172,30 @@ def fetch_thread(owner: str, name: str, number: int) -> dict:
             "author": _author(item.get("user")), "comments": _comments(repo, item)}
 
 
-def _review_threads(repo: str, number: int) -> tuple[list[dict], bool]:
-    """Review threads, and whether their resolved state is known."""
+def _review_threads(repo: str, number: int, head: str) -> tuple[list[dict], bool]:
+    """Review threads, and whether their resolved and outdated states are known for certain."""
     rows = get_all(f"repos/{repo}/pulls/{number}/comments")
     if not rows:
         return [], True
     threads: dict[int, list[dict]] = {}
     for c in sorted(rows, key=lambda c: (c["created_at"], c["id"])):
         threads.setdefault(c.get("in_reply_to_id") or c["id"], []).append(c)
-    resolved: dict[int, bool] = {}
+    known: dict[int, dict] = {}
     try:
         # Only Claude cloud sessions have this route; GitHub itself answers 404.
         for t in get(f"repos/{repo}/pulls/{number}/ccr/review_threads") or []:
-            resolved.update({cid: t["resolved"] for cid in t["comment_ids"]})
+            state = {"isResolved": t["resolved"], "isOutdated": t["outdated"]}
+            known.update({cid: state for cid in t["comment_ids"]})
     except (GhError, KeyError, TypeError):
-        resolved = {}
+        known = {}
     out = []
     for comments in threads.values():
         first = comments[0]
-        out.append({"isResolved": next((resolved[c["id"]] for c in comments if c["id"] in resolved), None),
-                    "isOutdated": first.get("line") is None and first.get("subject_type") != "file",
-                    "path": first["path"], "line": first.get("line"),
+        # GitHub stops moving a comment to new commits once its lines change, so an older commit_id
+        # means outdated. A few outdated threads look current in REST.
+        guess = {"isResolved": None, "isOutdated": first["commit_id"] != head
+                 or (first.get("line") is None and first.get("subject_type") != "file")}
+        out.append({**next((known[c["id"]] for c in comments if c["id"] in known), guess), "path": first["path"], "line": first.get("line"),
                     "comments": _nodes([_comment(c) for c in comments])})
     return out, all(t["isResolved"] is not None for t in out)
 
@@ -208,6 +211,15 @@ def _review_decision(reviews: list[dict]) -> str | None:
         if verdict in latest.values():
             return verdict
     return None
+
+
+def _review_required(repo: str, pr: dict) -> bool:
+    """Whether an open PR with no verdict is blocked, and no required CI check can be the reason."""
+    if pr["state"] != "open" or pr.get("mergeable_state") != "blocked":
+        return False
+    protection = get(f"repos/{repo}/branches/{pr['base']['ref']}").get("protection") or {}
+    required = protection.get("required_status_checks") or {}
+    return not (required.get("contexts") or required.get("checks"))
 
 
 def _checks(repo: str, sha: str) -> dict | None:
@@ -263,10 +275,10 @@ def fetch_item(owner: str, name: str, number: int) -> tuple[bool, dict, list[str
 
     pr = get(f"repos/{repo}/pulls/{number}")
     reviews = get_all(f"repos/{repo}/pulls/{number}/reviews")
-    threads, resolved_known = _review_threads(repo, number)
-    if not resolved_known:
+    threads, state_known = _review_threads(repo, number, pr["head"]["sha"])
+    if not state_known:
         limits.append("REST doesn't show whether review threads are resolved: isResolved and unresolvedThreads "
-                      "are null. Check the threads on the PR page.")
+                      "are null, and isOutdated can miss an outdated thread. Check the threads on the PR page.")
     limits.append("reviewDecision is estimated from the reviews; branch rules may need more approvals.")
     files = [{"path": f["filename"], "additions": f["additions"], "deletions": f["deletions"],
               "changeType": CHANGE_TYPES.get(f["status"], f["status"].upper())}
@@ -277,7 +289,7 @@ def fetch_item(owner: str, name: str, number: int) -> tuple[bool, dict, list[str
         "baseRefOid": pr["base"]["sha"], "headRefOid": pr["head"]["sha"],
         "additions": pr["additions"], "deletions": pr["deletions"], "changedFiles": pr["changed_files"],
         "mergeable": {True: "MERGEABLE", False: "CONFLICTING"}.get(pr.get("mergeable"), "UNKNOWN"),
-        "reviewDecision": _review_decision(reviews),
+        "reviewDecision": _review_decision(reviews) or ("REVIEW_REQUIRED" if _review_required(repo, pr) else None),
         "files": {"totalCount": pr["changed_files"], "nodes": files},
         "reviews": _nodes([_review(r) for r in reviews]),
         "reviewThreads": _nodes(threads),
